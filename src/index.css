@@ -16,3 +16,147 @@
 html {
   scroll-behavior: smooth;
 }
+
+/*
+ * Dreamer Technologies theme colours.
+ * These overrides are scoped to the public website so the Admin Panel
+ * keeps its original readable dashboard colours.
+ */
+.site-shell:not(.admin-view) {
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+}
+
+.site-shell:not(.admin-view) main h1,
+.site-shell:not(.admin-view) main h2,
+.site-shell:not(.admin-view) main h3,
+.site-shell:not(.admin-view) main h4 {
+  color: var(--theme-heading);
+}
+
+/* Main brand colours */
+.site-shell:not(.admin-view) main .bg-blue-600,
+.site-shell:not(.admin-view) main .bg-blue-500 {
+  background-color: var(--theme-primary) !important;
+}
+
+.site-shell:not(.admin-view) main .text-blue-600,
+.site-shell:not(.admin-view) main .text-blue-700,
+.site-shell:not(.admin-view) main .text-sky-600 {
+  color: var(--theme-primary) !important;
+}
+
+.site-shell:not(.admin-view) main .bg-blue-50,
+.site-shell:not(.admin-view) main .bg-blue-100,
+.site-shell:not(.admin-view) main .bg-sky-50,
+.site-shell:not(.admin-view) main .bg-indigo-50 {
+  background-color: color-mix(in srgb, var(--theme-primary) 9%, white) !important;
+}
+
+.site-shell:not(.admin-view) main .border-blue-100,
+.site-shell:not(.admin-view) main .border-blue-100\/80,
+.site-shell:not(.admin-view) main .border-blue-100\/85,
+.site-shell:not(.admin-view) main .border-blue-200,
+.site-shell:not(.admin-view) main .border-sky-100 {
+  border-color: color-mix(in srgb, var(--theme-primary) 22%, white) !important;
+}
+
+/* The homepage hero background is controlled only by Page background. */
+.site-shell:not(.admin-view) main .hero-theme-background {
+  background-color: var(--theme-background) !important;
+  background-image: none !important;
+}
+
+/* Light surfaces and page backgrounds */
+.site-shell:not(.admin-view) main .bg-white,
+.site-shell:not(.admin-view) main .bg-white\/95,
+.site-shell:not(.admin-view) main .bg-slate-50,
+.site-shell:not(.admin-view) main .bg-slate-50\/70,
+.site-shell:not(.admin-view) main .bg-slate-100 {
+  background-color: var(--theme-surface) !important;
+}
+
+.site-shell:not(.admin-view) {
+  background-color: var(--theme-background);
+}
+
+/* Text */
+.site-shell:not(.admin-view) main .text-slate-900,
+.site-shell:not(.admin-view) main .text-slate-950,
+.site-shell:not(.admin-view) main .text-slate-800 {
+  color: var(--theme-heading) !important;
+}
+
+.site-shell:not(.admin-view) main .text-slate-700,
+.site-shell:not(.admin-view) main .text-slate-600,
+.site-shell:not(.admin-view) main .text-slate-500,
+.site-shell:not(.admin-view) main .text-slate-400 {
+  color: var(--theme-text) !important;
+}
+
+/* Borders */
+.site-shell:not(.admin-view) main .border-slate-200,
+.site-shell:not(.admin-view) main .border-slate-100,
+.site-shell:not(.admin-view) main .divide-slate-100 {
+  border-color: color-mix(in srgb, var(--theme-text) 16%, transparent) !important;
+}
+
+/* Interactive states */
+.site-shell:not(.admin-view) main .hover\:bg-blue-700:hover {
+  background-color: color-mix(in srgb, var(--theme-primary) 82%, black) !important;
+}
+
+.site-shell:not(.admin-view) main .hover\:bg-blue-100:hover,
+.site-shell:not(.admin-view) main .hover\:bg-blue-50:hover {
+  background-color: color-mix(in srgb, var(--theme-primary) 13%, white) !important;
+}
+
+.site-shell:not(.admin-view) main .hover\:text-blue-600:hover,
+.site-shell:not(.admin-view) main .hover\:text-blue-700:hover,
+.site-shell:not(.admin-view) main .group:hover .group-hover\:text-blue-600 {
+  color: var(--theme-primary) !important;
+}
+
+/* Navbar and footer use their own inline background colours from siteContent.theme. */
+.site-shell:not(.admin-view) header {
+  color: var(--theme-navbar-text, #0F172A);
+}
+
+.site-shell:not(.admin-view) header .text-slate-800,
+.site-shell:not(.admin-view) header .text-slate-700,
+.site-shell:not(.admin-view) header .text-slate-600,
+.site-shell:not(.admin-view) header .text-slate-500 {
+  color: var(--theme-navbar-text, #0F172A) !important;
+}
+
+.site-shell:not(.admin-view) footer {
+  color: var(--theme-footer-text, #475569);
+}
+
+.site-shell:not(.admin-view) footer .text-slate-900,
+.site-shell:not(.admin-view) footer .text-slate-800,
+.site-shell:not(.admin-view) footer .text-slate-700,
+.site-shell:not(.admin-view) footer .text-slate-600,
+.site-shell:not(.admin-view) footer .text-slate-500 {
+  color: var(--theme-footer-text, #475569) !important;
+}
+
+.site-shell:not(.admin-view) footer .text-blue-600,
+.site-shell:not(.admin-view) footer .hover\:text-blue-600:hover {
+  color: var(--theme-primary) !important;
+}
+
+/* Navbar colours are independent from the homepage and primary theme colours. */
+.site-shell:not(.admin-view) header .navbar-link {
+  color: var(--theme-navbar-text, #0F172A) !important;
+}
+.site-shell:not(.admin-view) header .navbar-link-active {
+  color: var(--theme-navbar-accent, #2563EB) !important;
+}
+.site-shell:not(.admin-view) header .navbar-cta {
+  background-color: var(--theme-navbar-accent, #2563EB) !important;
+  color: #FFFFFF !important;
+}
+.site-shell:not(.admin-view) header .navbar-logo {
+  background-image: linear-gradient(to bottom right, var(--theme-navbar-accent, #2563EB), #38BDF8) !important;
+}

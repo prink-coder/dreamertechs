@@ -11,75 +11,50 @@ import {
   CheckCircle2,
   Send,
 } from 'lucide-react';
+import { DEFAULT_SITE_CONTENT } from '../data/siteContent';
 
-const Home = ({ setActivePage }) => {
-  const products = ['SuiteCRM', 'Vicidial', 'FreePBX', 'Tally.ERP', 'SugarCRM'];
+const Home = ({ setActivePage, siteContent }) => {
+  const home = siteContent?.home || DEFAULT_SITE_CONTENT.home;
+  const serviceList = siteContent?.services?.items || DEFAULT_SITE_CONTENT.services.items;
+  const testimonials =
+    siteContent?.testimonials?.items || DEFAULT_SITE_CONTENT.testimonials.items;
 
-  const services = [
-    { icon: Users, title: 'CRM Solutions & Customization' },
-    { icon: PhoneCall, title: 'IP Telephony & Call Center' },
-    { icon: Globe, title: 'Web & E-Commerce Development' },
-    { icon: Smartphone, title: 'Mobile App Development' },
-    { icon: Code2, title: 'PHP & API Integration' },
-  ];
-
-  const stats = [
-    { icon: Star, value: '500+', label: 'Happy Clients', color: 'text-amber-500' },
-    { icon: CheckCircle2, value: '1000+', label: 'Projects Delivered', color: 'text-blue-600' },
-    { icon: Award, value: '25+', label: 'Expert Engineers', color: 'text-indigo-600' },
-    { icon: Users, value: '99%', label: 'Client Retention', color: 'text-emerald-600' },
-  ];
-
-  const testimonials = [
-    {
-      name: 'Rakesh Mehta',
-      role: 'CEO, FinEdge India',
-      quote:
-        'Dreamer Technologies streamlined our entire sales pipeline with a tailored SuiteCRM deployment.',
-    },
-    {
-      name: 'Priya Sharma',
-      role: 'Director, CloudServe',
-      quote:
-        'Professional, reliable, and responsive. Their IP telephony setup scaled effortlessly with our team.',
-    },
-    {
-      name: 'Amit Verma',
-      role: 'CTO, TechHaven',
-      quote:
-        'Excellent technical support and clean architecture across our web and mobile platforms.',
-    },
+  const serviceIcons = [Users, PhoneCall, Globe, Smartphone, Code2];
+  const statStyles = [
+    { icon: Star, color: 'text-amber-500' },
+    { icon: CheckCircle2, color: 'text-blue-600' },
+    { icon: Award, color: 'text-indigo-600' },
+    { icon: Users, color: 'text-emerald-600' },
   ];
 
   return (
     <div className="overflow-hidden">
       {/* Hero Section */}
-      <section className="relative bg-linear-to-br from-sky-50 via-white to-blue-50 py-16 lg:py-24">
+      <section className="hero-theme-background relative py-16 lg:py-24">
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-200/30 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-1/2 -right-24 w-80 h-80 bg-sky-200/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <Reveal>
             <span className="inline-block px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-700 text-xs font-semibold tracking-wide mb-4">
-              Next-Gen Enterprise Software
+              {home.badge}
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight mb-5">
-              Smart Technology. <br />
-              Seamless Business <br />
+              {home.heroTitleLine1} <br />
+              {home.heroTitleLine2} <br />
               <span className="bg-linear-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
-                Growth.
+                {home.heroTitleHighlight}
               </span>
             </h1>
             <p className="text-slate-600 text-lg leading-relaxed mb-8 max-w-xl">
-              Powerful CRM, IP Telephony, and custom software solutions built to
-              accelerate your operations and take your business to the next level.
+              {home.heroSubtitle}
             </p>
             <div className="flex flex-wrap gap-4">
               <button
                 onClick={() => setActivePage('services')}
                 className="group bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3.5 rounded-full shadow-md hover:shadow-lg hover:shadow-blue-600/25 transition-all duration-300 active:scale-95 flex items-center gap-2"
               >
-                <span>Explore Our Services</span>
+                <span>{home.primaryCta}</span>
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                   &rarr;
                 </span>
@@ -88,7 +63,7 @@ const Home = ({ setActivePage }) => {
                 onClick={() => setActivePage('contact')}
                 className="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-blue-300 font-medium px-6 py-3.5 rounded-full shadow-sm transition-all duration-300 active:scale-95"
               >
-                Talk to an Expert
+                {home.secondaryCta}
               </button>
             </div>
           </Reveal>
@@ -103,22 +78,22 @@ const Home = ({ setActivePage }) => {
                   <span className="w-3 h-3 rounded-full bg-emerald-400" />
                 </div>
                 <span className="text-xs font-medium text-slate-400">
-                  Enterprise Analytics Overview
+                  {home.dashboardLabel}
                 </span>
               </div>
 
               <div className="grid grid-cols-3 gap-4 mb-6">
                 <div className="bg-sky-50 p-4 rounded-xl transition-transform duration-300 hover:scale-105">
-                  <p className="text-xs text-slate-500">Active Leads</p>
-                  <p className="text-xl font-bold text-slate-900 mt-1">12,540</p>
+                  <p className="text-xs text-slate-500">{home.kpi1Label}</p>
+                  <p className="text-xl font-bold text-slate-900 mt-1">{home.kpi1Value}</p>
                 </div>
                 <div className="bg-blue-50 p-4 rounded-xl transition-transform duration-300 hover:scale-105">
-                  <p className="text-xs text-slate-500">Calls Routed</p>
-                  <p className="text-xl font-bold text-blue-600 mt-1">3,230</p>
+                  <p className="text-xs text-slate-500">{home.kpi2Label}</p>
+                  <p className="text-xl font-bold text-blue-600 mt-1">{home.kpi2Value}</p>
                 </div>
                 <div className="bg-indigo-50 p-4 rounded-xl transition-transform duration-300 hover:scale-105">
-                  <p className="text-xs text-slate-500">Revenue</p>
-                  <p className="text-xl font-bold text-indigo-600 mt-1">$125K</p>
+                  <p className="text-xs text-slate-500">{home.kpi3Label}</p>
+                  <p className="text-xl font-bold text-indigo-600 mt-1">{home.kpi3Value}</p>
                 </div>
               </div>
 
@@ -148,7 +123,7 @@ const Home = ({ setActivePage }) => {
             Our Trusted Products & Technologies
           </p>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
-            {products.map((item) => (
+            {home.trustedProducts.map((item) => (
               <div
                 key={item}
                 className="px-6 py-3 rounded-xl bg-slate-50 border border-slate-100 text-slate-700 font-semibold text-sm hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 hover:-translate-y-0.5 transition-all duration-300 cursor-default"
@@ -174,8 +149,8 @@ const Home = ({ setActivePage }) => {
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {services.map((srv, idx) => {
-              const Icon = srv.icon;
+            {serviceList.slice(0, 5).map((srv, idx) => {
+              const Icon = serviceIcons[idx % serviceIcons.length];
               return (
                 <Reveal key={srv.title} delay={idx * 90}>
                   <div
@@ -194,16 +169,17 @@ const Home = ({ setActivePage }) => {
             })}
           </div>
 
-          {/* Stats Strip with Blue Underline Accent */}
+          {/* Stats Strip */}
           <div className="mt-12 bg-white rounded-2xl border border-slate-100 shadow-sm px-6 py-7">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
-              {stats.map((stat, idx) => {
-                const Icon = stat.icon;
+              {home.stats.map((stat, idx) => {
+                const style = statStyles[idx % statStyles.length];
+                const Icon = style.icon;
                 return (
                   <Reveal key={stat.label} delay={idx * 100}>
                     <div className="flex flex-col items-center text-center pt-4 lg:pt-0 first:pt-0">
                       <div className="flex items-center gap-2.5">
-                        <Icon className={`w-6 h-6 ${stat.color} shrink-0`} />
+                        <Icon className={`w-6 h-6 ${style.color} shrink-0`} />
                         <p className="text-2xl font-bold text-slate-900">
                           {stat.value}
                         </p>
@@ -257,17 +233,17 @@ const Home = ({ setActivePage }) => {
           <div className="max-w-7xl mx-auto bg-linear-to-r from-sky-100 via-blue-50 to-indigo-100 rounded-3xl p-8 sm:p-12 flex flex-col sm:flex-row items-center justify-between gap-6 border border-blue-100/80 shadow-sm">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
-                Let's build something great together!
+                {home.ctaTitle}
               </h2>
               <p className="text-slate-600 text-sm sm:text-base">
-                Get in touch today for a tailored consultation and project roadmap.
+                {home.ctaSubtitle}
               </p>
             </div>
             <button
               onClick={() => setActivePage('contact')}
               className="group bg-blue-600 hover:bg-blue-700 text-white font-medium px-7 py-3.5 rounded-full shadow-md hover:shadow-lg hover:shadow-blue-600/25 flex items-center gap-2 transition-all duration-300 active:scale-95 shrink-0"
             >
-              <span>Start a Project</span>
+              <span>{home.ctaButton}</span>
               <Send className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
             </button>
           </div>

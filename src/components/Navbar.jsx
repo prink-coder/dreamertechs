@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Settings } from 'lucide-react';
 
-const Navbar = ({ activePage, setActivePage }) => {
+const Navbar = ({ activePage, setActivePage, siteContent }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const brand = siteContent?.brand || {
+    shortName: 'Dreamer',
+    subName: 'Technologies',
+  };
 
   const navItems = [
     { id: 'home', label: 'Home' },
@@ -21,22 +26,28 @@ const Navbar = ({ activePage, setActivePage }) => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <header
+      className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200"
+      style={{
+        backgroundColor: siteContent?.theme?.navbar || '#FFFFFF',
+        color: siteContent?.theme?.navbarText || '#0F172A',
+      }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <button
           onClick={() => handleNav('home')}
           className="flex items-center gap-2.5 text-left shrink-0"
         >
-          <div className="w-10 h-10 rounded-lg bg-linear-to-br from-blue-600 to-sky-400 flex items-center justify-center text-white font-extrabold text-xl shadow-sm">
-            D
+          <div className="navbar-logo w-10 h-10 rounded-lg flex items-center justify-center text-white font-extrabold text-xl shadow-sm">
+            {(brand.shortName || 'D')[0]}
           </div>
           <div className="leading-tight">
             <span className="block font-bold text-slate-800 text-lg tracking-tight">
-              Dreamer
+              {brand.shortName}
             </span>
             <span className="block text-xs font-medium text-slate-500 -mt-1">
-              Technologies
+              {brand.subName}
             </span>
           </div>
         </button>
@@ -47,22 +58,30 @@ const Navbar = ({ activePage, setActivePage }) => {
             <button
               key={item.id}
               onClick={() => handleNav(item.id)}
-              className={`text-sm font-medium transition-colors ${
-                activePage === item.id
-                  ? 'text-blue-600 font-semibold'
-                  : 'text-slate-600 hover:text-blue-600'
-              }`}
+              className={`navbar-link text-sm font-medium transition-colors ${activePage === item.id ? 'navbar-link-active font-semibold' : ''}`}
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        {/* CTA Button */}
-        <div className="hidden lg:block shrink-0">
+        {/* CTA + Admin Buttons */}
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <button
+            onClick={() => handleNav('admin')}
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full border transition-all ${
+              activePage === 'admin'
+                ? 'bg-slate-900 text-white border-slate-900'
+                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+            }`}
+          >
+            <Settings className="w-3.5 h-3.5" />
+            <span>Admin</span>
+          </button>
+
           <button
             onClick={() => handleNav('contact')}
-            className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-sm transition-all"
+            className="navbar-cta text-sm font-medium px-5 py-2.5 rounded-full shadow-sm transition-all hover:brightness-95"
           >
             Get a Quote &rarr;
           </button>
@@ -84,15 +103,22 @@ const Navbar = ({ activePage, setActivePage }) => {
             <button
               key={item.id}
               onClick={() => handleNav(item.id)}
-              className={`block w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${
-                activePage === item.id
-                  ? 'bg-blue-50 text-blue-600 font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50'
-              }`}
+              className={`navbar-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${activePage === item.id ? 'navbar-link-active bg-blue-50 font-semibold' : 'hover:bg-slate-50'}`}
             >
               {item.label}
             </button>
           ))}
+          <button
+            onClick={() => handleNav('admin')}
+            className={`flex items-center gap-2 w-full text-left px-3 py-2 rounded-lg text-sm font-semibold ${
+              activePage === 'admin'
+                ? 'bg-slate-900 text-white'
+                : 'bg-slate-100 text-slate-800'
+            }`}
+          >
+            <Settings className="w-4 h-4" />
+            <span>Admin Panel</span>
+          </button>
         </div>
       )}
     </header>

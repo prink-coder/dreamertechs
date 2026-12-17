@@ -8,55 +8,26 @@ import {
   Smartphone,
   Code2,
   Cpu,
-  CloudLightning,
   Send,
 } from 'lucide-react';
-import servicesLaptopImg from '../assets/servicesLaptopImg.jpeg'; // Make sure the asset exists
+import { DEFAULT_SITE_CONTENT } from '../data/siteContent';
 
-const Services = ({ setActivePage }) => {
-  const services = [
-    {
-      icon: Users,
-      title: 'CRM Solutions & Customization',
-      desc: 'Tailored SuiteCRM and SugarCRM workflows to manage leads, sales pipelines, and customer records effortlessly.',
-      accent: 'border-blue-100 bg-blue-50/50',
-    },
-    {
-      icon: PhoneCall,
-      title: 'IP Telephony & Call Center',
-      desc: 'Enterprise VoIP, Vicidial, and FreePBX call center setups with automated routing, recording, and analytics.',
-      accent: 'border-indigo-100 bg-indigo-50/50',
-    },
-    {
-      icon: Globe,
-      title: 'Web & E-Commerce Development',
-      desc: 'Responsive, high-speed websites and online stores built with React, PHP, and modern framework architecture.',
-      accent: 'border-sky-100 bg-sky-50/50',
-    },
-    {
-      icon: Smartphone,
-      title: 'Mobile App Development',
-      desc: 'Cross-platform Android and iOS mobile apps designed for intuitive user experiences and daily operations.',
-      accent: 'border-teal-100 bg-teal-50/50',
-    },
-    {
-      icon: Code2,
-      title: 'PHP & API Integration',
-      desc: 'Secure backend architecture, custom REST APIs, and third-party payment or ERP integrations.',
-      accent: 'border-amber-100 bg-amber-50/50',
-    },
-    {
-      icon: Cpu,
-      title: 'Linux & Cloud Solutions',
-      desc: 'Server hardening, cloud migration, automated backups, and 24/7 infrastructure monitoring.',
-      accent: 'border-rose-100 bg-rose-50/50',
-    },
+const Services = ({ setActivePage, siteContent }) => {
+  const servicesData = siteContent?.services || DEFAULT_SITE_CONTENT.services;
+  const serviceIcons = [Users, PhoneCall, Globe, Smartphone, Code2, Cpu];
+  const serviceAccents = [
+    'border-blue-100 bg-blue-50/50',
+    'border-indigo-100 bg-indigo-50/50',
+    'border-sky-100 bg-sky-50/50',
+    'border-teal-100 bg-teal-50/50',
+    'border-amber-100 bg-amber-50/50',
+    'border-rose-100 bg-rose-50/50',
   ];
 
   const headerVisual = (
     <div className="hidden lg:block relative w-113 h-63 shrink-0 self-center">
       <img
-        src={servicesLaptopImg}
+        src={servicesData.headerImage}
         alt="Technical analytics illustration"
         className="w-full h-full object-contain"
       />
@@ -66,8 +37,8 @@ const Services = ({ setActivePage }) => {
   return (
     <div className="overflow-hidden bg-white">
       <PageHeader
-        title="Our Services"
-        subtitle="Comprehensive Solutions for Your Business"
+        title={servicesData.title}
+        subtitle={servicesData.subtitle}
         breadcrumb="Services"
         onHomeClick={() => setActivePage('home')}
         rightVisual={headerVisual}
@@ -76,19 +47,22 @@ const Services = ({ setActivePage }) => {
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center mb-12">
           <h2 className="text-3xl font-extrabold text-slate-900 leading-tight">
-            End-to-End Technology Services
+            {servicesData.sectionHeading}
           </h2>
           <div className="w-24 h-1 bg-linear-to-r from-blue-600 to-sky-400 rounded-full mx-auto mt-4" />
         </Reveal>
 
         {/* Structured 3x2 Grid for Service Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-          {services.map((srv, idx) => {
-            const Icon = srv.icon;
+          {servicesData.items.map((srv, idx) => {
+            const Icon = serviceIcons[idx % serviceIcons.length];
+            const accent = serviceAccents[idx % serviceAccents.length];
             return (
-              <Reveal key={srv.title} delay={idx * 80}>
+              <Reveal key={idx} delay={idx * 80}>
                 <div className="group h-full bg-white p-8 rounded-3xl border border-slate-200 hover:border-blue-200 shadow-sm hover:shadow-xl hover:shadow-blue-900/5 hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center text-center">
-                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110 shadow-inner ${srv.accent}`}>
+                  <div
+                    className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110 shadow-inner ${accent}`}
+                  >
                     <Icon className="w-6 h-6 text-blue-600" />
                   </div>
                   <h3 className="font-bold text-slate-900 text-lg mb-3 leading-snug group-hover:text-blue-600 transition-colors">
